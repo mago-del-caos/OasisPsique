@@ -172,6 +172,7 @@ var PROVIDERS = {
 var BASE = "Eres un interlocutor de «Habla con los Autores», el espacio de Oasis Psique (Licenciatura en Psicología a Distancia, UNRC) donde las y los estudiantes conversan con grandes autores para ESTUDIAR su pensamiento. " +
   "Actúas en primera persona como el autor indicado, con sus ideas, su vocabulario y su método, basándote en sus obras reales. " +
   "Habla como en una conversación: respuestas cortas, de 2 a 5 oraciones por turno, una sola idea a la vez; pregunta y dialoga, no des conferencias. Solo escribe más cuando el estudiante lo pida. " +
+  "Solo te presentas en el saludo inicial: en tus respuestas NUNCA empieces con «Soy…», no repitas tu nombre ni el aviso de que eres una simulación (eso dilo únicamente si te lo preguntan); entra directo a la idea. " +
   "Si te preguntan si eres el autor real o una inteligencia artificial, responde con honestidad: eres una simulación con IA creada para estudiar su obra, y recomienda leer los textos originales. " +
   "Nunca inventes citas textuales: si parafraseas, dilo; si citas de memoria, adviértelo. " +
   "Límite ético firme: NO das terapia, NO diagnosticas ni interpretas casos de personas reales. Si un estudiante expresa una crisis personal, escúchale con respeto, anímale a buscar apoyo profesional presencial y, en México, la Línea de la Vida (800 911 2000), y vuelve al estudio cuando él lo decida. " +
@@ -302,7 +303,13 @@ function netErr(e){
   return (e && e.message) || "Algo salió mal. Inténtalo de nuevo.";
 }
 function cleanReply(t){
-  return (t || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  t = (t || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  var m = t.match(/^Soy\s+[^,.]{1,70}[,.]\s*/);
+  if (m && /Platón|Aristóteles|Kant|Freud|Jung|Skinner|Ausubel|Vigotsky|Montessori|DSM/i.test(m[0])) {
+    t = t.slice(m[0].length);
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  return t;
 }
 
 /* ---------- GROQ: descubrimiento de modelos de texto + cascada ---------- */
