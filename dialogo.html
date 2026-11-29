@@ -6,7 +6,7 @@
 <title>Habla con los Autores · Oasis Psique</title>
 <style>
   *{ box-sizing:border-box; }
-  body{ margin:0; }
+  body{ margin:0; overflow-x:hidden; }
   header.site{
     display:flex; align-items:center; gap:16px;
     padding:18px 22px; flex-wrap:wrap;
@@ -286,7 +286,7 @@ function pickAgent(k){
   $("chat-name").textContent = p.name;
   $("chat-trait").textContent = p.trait;
   $("msgs").innerHTML = "";
-  addMsg("bot", "Hola, soy " + p.name + ". " + greeting(k));
+  addMsg("bot", greeting(k));
   show("screen-chat");
   $("input").focus();
 }
